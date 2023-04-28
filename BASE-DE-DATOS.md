@@ -1,8 +1,8 @@
 ## UserRol
 Este modelo representa la relación entre los usuarios y sus roles dentro del sistema. Cada registro en este modelo se refiere a un usuario y su rol dentro del sistema.
 
-**user**: campo que establece una relación con el modelo de usuario predeterminado de Django a través de una clave externa (ForeignKey).
-**rol**: campo que almacena el rol del usuario en el sistema, con dos opciones (user y admin).
+* **user**: campo que establece una relación con el modelo de usuario predeterminado de Django a través de una clave externa (ForeignKey).
+* **rol**: campo que almacena el rol del usuario en el sistema, con dos opciones (user y admin).
 
 ## Player
 Este modelo representa la información del jugador dentro del sistema. Cada registro en este modelo se refiere a un jugador en particular, que está asociado con un usuario.

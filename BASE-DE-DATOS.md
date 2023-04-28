@@ -7,11 +7,11 @@ Este modelo representa la relación entre los usuarios y sus roles dentro del si
 ## Player
 Este modelo representa la información del jugador dentro del sistema. Cada registro en este modelo se refiere a un jugador en particular, que está asociado con un usuario.
 
-**user**: campo que establece una relación uno a uno con el modelo de usuario predeterminado de Django (OneToOneField).
-**level**: campo que almacena el nivel del jugador en el juego.
-**experience**: campo que almacena la cantidad de experiencia del jugador.
-**current_life**: campo que almacena la cantidad actual de puntos de vida del jugador.
-**current_mana**: campo que almacena la cantidad actual de puntos de maná del jugador.
+* **user**: campo que establece una relación uno a uno con el modelo de usuario predeterminado de Django (OneToOneField).
+* **level**: campo que almacena el nivel del jugador en el juego.
+* **experience**: campo que almacena la cantidad de experiencia del jugador.
+* **current_life**: campo que almacena la cantidad actual de puntos de vida del jugador.
+* **current_mana**: campo que almacena la cantidad actual de puntos de maná del jugador.
 
 ## GlobalOption
 Este modelo representa las opciones globales del sistema, como la fecha de inicio y finalización de un evento, que no están asociadas con un usuario o jugador específico.

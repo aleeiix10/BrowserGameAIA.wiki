@@ -1,20 +1,43 @@
-## User (AbstractUser):
+## User
+The User model is a subclass of Django's AbstractUser model. It extends the AbstractUser model by adding additional fields relevant to the game.
 
-Aquest model estén el model d'usuari predeterminat de Django, AbstractUser, amb camps addicionals per a un joc de navegador, com ara nivell, vida actual, mana actual i experiència.
-També afegeix camps de relació molts a molts per a grups i permisos d'usuari.
-## GlobalOption (models.Model):
+**level**: An IntegerField that represents the level of the user. Default value is 1.
+**current_life**: An IntegerField that represents the current life of the user. Default value is 10.
+**current_mana**: An IntegerField that represents the current mana of the user. Default value is 10.
+**experience**: An IntegerField that represents the experience points of the user. Default value is 0.
+**groups**: A ManyToManyField that represents the groups that the user belongs to. The groups are instances of Django's auth.Group model. Blank is True.
+**user_permissions**: A ManyToManyField that represents the specific permissions of the user. The permissions are instances of Django's auth.Permission model. Blank is True.
 
-Aquest model emmagatzema opcions globals per al joc de navegador, com ara la data d'inici, data de finalització i última data d'actualització cron.
-## Action (models.Model):
+## GlobalOption
+The GlobalOption model is used to store global options for the game.
 
-Aquest model defineix les accions que els usuaris poden realitzar en el joc de navegador, com ara agressiva, defensiva o neutra.
-També especifica els costos de mana, la taxa d'èxit i els punts que s'obtenen.
-## Event (models.Model):
+**start_date**: A DateTimeField that represents the start date of the game.
+**end_date**: A DateTimeField that represents the end date of the game.
+**last_updated_cron**: A DateTimeField that represents the last time the game was updated by a cron job.
 
-Aquest model registra esdeveniments específics del joc de navegador, com ara accions realitzades per usuaris i el seu èxit o fracàs.
-Està relacionat amb els models Action i User.
-## Log (models.Model):
+## Action
+The Action model is used to store the available actions that a user can take.
 
-Aquest model registra els registres d'activitat del joc de navegador, com ara informació, advertències, errors i errors fatals.
-Està relacionat amb el model User.
-En resum, aquests models defineixen les estructures de dades per a un joc de navegador senzill, incloent-hi usuaris, opcions globals, accions, esdeveniments i registres d'activitat.
+**categories**: A CharField with choices that represents the category of the action. The choices are A for aggressive, D for defensive, and N for neutral.
+**name**: A CharField that represents the name of the action. Max length is 50.
+**category**: A CharField that represents the category of the action. Max length is 1. Choices are defined in categories.
+**cost**: An IntegerField that represents the cost of the action.
+**successPercentage**: An IntegerField that represents the percentage chance of the action succeeding.
+**points**: An IntegerField that represents the points earned by the user when the action is successful.
+
+## Event
+The Event model is used to store the events that occur during the game.
+
+**action**: A foreign key to the Action model. On delete, the corresponding Event instance will be deleted.
+**user**: A foreign key to the User model. On delete, the corresponding Event instance will be deleted.
+**timestamp**: A DateTimeField that represents the time when the event occurred. Auto_now_add is True.
+**success**: A BooleanField that represents whether the event was successful or not. Default is True.
+
+## Log
+The Log model is used to store log messages for the game.
+
+**user**: A foreign key to the User model. On delete, the corresponding Log instance will be deleted.
+**typeOfLog**: A CharField with choices that represents the type of the log message. The choices are I for info, W for warning, E for error, and F for fatal.
+**typeLog**: A CharField that represents the type of the log message. Max length is 1. Choices are defined in typeOfLog.
+**message**: A CharField that represents the log message. Max length is 100.
+**created_at**: A DateTimeField that represents the time when the log message was created. Auto_now_add

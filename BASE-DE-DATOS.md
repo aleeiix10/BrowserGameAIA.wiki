@@ -1,12 +1,12 @@
 ## User
 The User model is a subclass of Django's AbstractUser model. It extends the AbstractUser model by adding additional fields relevant to the game.
 
-**level**: An IntegerField that represents the level of the user. Default value is 1.
-**current_life**: An IntegerField that represents the current life of the user. Default value is 10.
-**current_mana**: An IntegerField that represents the current mana of the user. Default value is 10.
-**experience**: An IntegerField that represents the experience points of the user. Default value is 0.
-**groups**: A ManyToManyField that represents the groups that the user belongs to. The groups are instances of Django's auth.Group model. Blank is True.
-**user_permissions**: A ManyToManyField that represents the specific permissions of the user. The permissions are instances of Django's auth.Permission model. Blank is True.
+* **level**: An IntegerField that represents the level of the user. Default value is 1.
+* **current_life**: An IntegerField that represents the current life of the user. Default value is 10.
+* **current_mana**: An IntegerField that represents the current mana of the user. Default value is 10.
+* **experience**: An IntegerField that represents the experience points of the user. Default value is 0.
+* **groups**: A ManyToManyField that represents the groups that the user belongs to. The groups are instances of Django's auth.Group model. Blank is True.
+* **user_permissions**: A ManyToManyField that represents the specific permissions of the user. The permissions are instances of Django's auth.Permission model. Blank is True.
 
 ## GlobalOption
 The GlobalOption model is used to store global options for the game.

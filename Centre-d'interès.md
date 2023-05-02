@@ -1,6 +1,6 @@
-Títol: "Pren arrels"
+## Títol: "Pren arrels"
 
-Descripció:
+## Descripció:
 
 En aquest joc, et convertiràs en una verdura plantada a un jardí, on hauràs de cuidar-la i fer-la créixer perquè sigui la més gran i forta. Tot i això, no estaràs sol al jardí, ja que hauràs de competir contra altres verdures que també estaran tractant de créixer i enfortir-se.
 

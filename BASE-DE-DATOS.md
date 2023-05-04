@@ -1,3 +1,6 @@
+
+![BBDD_BROWSERGAME_AIA](https://user-images.githubusercontent.com/95907514/236235739-2bc4e512-ab43-4327-aabf-b75c0da45da1.jpg)````
+
 ## User
 The User model is a subclass of Django's AbstractUser model. It extends the AbstractUser model by adding additional fields relevant to the game.
 
